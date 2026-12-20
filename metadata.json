@@ -1,0 +1,6 @@
+{
+  "name": "هدية السنة الجديدة 2027",
+  "description": "هدية رقمية مؤقتة تفتح تلقائياً مع بداية عام 2027، تضم رسالة خاصة وأغنية ومعرض ذكريات من اثني عشر شهراً.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

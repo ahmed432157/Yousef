@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Amiri", "Georgia", serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+
+  --color-velvet-950: #11080f;
+  --color-velvet-900: #1a0d16;
+  --color-velvet-800: #271421;
+  --color-velvet-700: #3a1b2e;
+  --color-champagne-200: #fdecc8;
+  --color-champagne-300: #f7d694;
+  --color-champagne-400: #eab95c;
+  --color-crimson-500: #e11d48;
+  --color-crimson-600: #be123c;
+  --color-rose-200: #fecdd3;
+  --color-rose-300: #fda4af;
+  --color-parchment: #faf5ed;
+  --color-parchment-ink: #29151c;
+  --color-polaroid: #fffdf9;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-velvet-950);
+    color: #fff6f7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% -10%, rgba(120, 29, 64, 0.42), transparent 65%),
+      radial-gradient(ellipse 50% 40% at 85% 90%, rgba(234, 185, 92, 0.08), transparent 70%),
+      var(--color-velvet-950);
+    color: #fff6f7;
+    overflow-x: clip;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums-lining {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.paper-texture {
+  background-color: var(--color-parchment);
+  background-image:
+    radial-gradient(rgba(120, 62, 42, 0.035) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(242, 231, 214, 0.45) 100%);
+  background-size: 20px 20px, 100% 100%;
+}
+
+.polaroid-card {
+  background-color: var(--color-polaroid);
+  box-shadow:
+    0 14px 30px -10px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.polaroid-card:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.015);
+  box-shadow:
+    0 22px 42px -12px rgba(0, 0, 0, 0.65),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes gentleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: gentleReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-spin {
+  animation: slowSpin 14s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal {
+    animation: none;
+  }
+  .animate-vinyl-spin {
+    animation: none;
+  }
+  .polaroid-card {
+    transition: none;
+  }
+  .polaroid-card:hover {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
